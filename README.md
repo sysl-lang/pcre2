@@ -7,7 +7,7 @@ Perl-compatible regular expressions for [sysl](https://github.com/sysl-lang/sysl
 
 ```
 dependencies {
-  pcre2 { git = "github.com/sysl-lang/pcre2", version = "0.1.5" }
+  pcre2 { git = "github.com/sysl-lang/pcre2", version = "0.1.6" }
 }
 ```
 

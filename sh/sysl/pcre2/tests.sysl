@@ -111,7 +111,7 @@ the_named_groups_come_back_with_their_numbers() =
     var seen = 0
 
     for i in 0..<names.len()
-        val g = names.at(i)
+        val g = names[i]
 
         if g.name == "year" then
             assert_eq(g.number, usize(1), "year is group 1")
@@ -150,15 +150,15 @@ find_all_advances_past_an_empty_match() =
     val ms = re.find_all("bb").expect("ran")
 
     assert_eq(ms.len(), usize(3), "three empty matches, one per position")
-    assert_eq(ms.at(0).start(), usize(0), "")
-    assert_eq(ms.at(1).start(), usize(1), "")
-    assert_eq(ms.at(2).start(), usize(2), "")
+    assert_eq(ms[0].start(), usize(0), "")
+    assert_eq(ms[1].start(), usize(1), "")
+    assert_eq(ms[2].start(), usize(2), "")
 
     val words = compile("\\w+").expect("a pattern")
     val found = words.find_all("one two three").expect("ran")
 
     assert_eq(found.len(), usize(3), "three words")
-    assert_eq(found.at(2).text(), "three", "and the last is the last")
+    assert_eq(found[2].text(), "three", "and the last is the last")
 
 // **An empty match found AHEAD of the cursor was reported twice, up to 0.1.1.** `find_at` is
 // unanchored, so `/$/` searched from 0 answers [3,3] on a three-byte subject; the walk compared that
@@ -172,17 +172,17 @@ an_empty_match_ahead_of_the_cursor_is_reported_once() =
     val ends = dollar.find_all("abc").expect("ran")
 
     assert_eq(ends.len(), usize(1), "the end of the subject is one place, not two")
-    assert_eq(ends.at(0).start(), usize(3), "")
-    assert_eq(ends.at(0).end(), usize(3), "")
+    assert_eq(ends[0].start(), usize(3), "")
+    assert_eq(ends[0].end(), usize(3), "")
 
     val word = compile("\\b").expect("a pattern")
     val bounds = word.find_all("ab cd").expect("ran")
 
     assert_eq(bounds.len(), usize(4), "four word boundaries in 'ab cd'")
-    assert_eq(bounds.at(0).start(), usize(0), "")
-    assert_eq(bounds.at(1).start(), usize(2), "")
-    assert_eq(bounds.at(2).start(), usize(3), "")
-    assert_eq(bounds.at(3).start(), usize(5), "")
+    assert_eq(bounds[0].start(), usize(0), "")
+    assert_eq(bounds[1].start(), usize(2), "")
+    assert_eq(bounds[2].start(), usize(3), "")
+    assert_eq(bounds[3].start(), usize(5), "")
 
     // The controls. Both were right before the fix and must stay right after it -- a repair that
     // moved these would have traded one wrong answer for another.
@@ -190,7 +190,7 @@ an_empty_match_ahead_of_the_cursor_is_reported_once() =
     val bab = star.find_all("bab").expect("ran")
 
     assert_eq(bab.len(), usize(4), "empty at 0, 'a' at 1, empty at 2, empty at 3")
-    assert_eq(bab.at(1).text(), "a", "the one non-empty match is the 'a'")
+    assert_eq(bab[1].text(), "a", "the one non-empty match is the 'a'")
 
     val opt = compile("x?").expect("a pattern")
 
@@ -204,11 +204,11 @@ split_on_a_zero_width_boundary_takes_every_piece() =
     val parts = word.split("ab cd").expect("ran")
 
     assert_eq(parts.len(), usize(5), "four boundaries cut a subject into five pieces")
-    assert_eq(parts.at(0), "", "before the first boundary there is nothing")
-    assert_eq(parts.at(1), "ab", "")
-    assert_eq(parts.at(2), " ", "")
-    assert_eq(parts.at(3), "cd", "")
-    assert_eq(parts.at(4), "", "and nothing after the last")
+    assert_eq(parts[0], "", "before the first boundary there is nothing")
+    assert_eq(parts[1], "ab", "")
+    assert_eq(parts[2], " ", "")
+    assert_eq(parts[3], "cd", "")
+    assert_eq(parts[4], "", "and nothing after the last")
 
 // **The cross-check whose absence let this live: two independent walks must agree on HOW MANY.**
 // `find_all` is this file's own loop; `replace_all` is PCRE2's `SUBSTITUTE_GLOBAL`, which does its
@@ -243,15 +243,15 @@ split_takes_the_pieces_between() =
     val parts = re.split("a, b ,c").expect("ran")
 
     assert_eq(parts.len(), usize(3), "three pieces")
-    assert_eq(parts.at(0), "a", "")
-    assert_eq(parts.at(1), "b", "")
-    assert_eq(parts.at(2), "c", "")
+    assert_eq(parts[0], "a", "")
+    assert_eq(parts[1], "b", "")
+    assert_eq(parts[2], "c", "")
 
     val none = compile("x").expect("a pattern")
     val whole = none.split("abc").expect("ran")
 
     assert_eq(whole.len(), usize(1), "a subject with no match is one piece")
-    assert_eq(whole.at(0), "abc", "")
+    assert_eq(whole[0], "abc", "")
 
 // -- Replacing --------------------------------------------------------------------------------
 

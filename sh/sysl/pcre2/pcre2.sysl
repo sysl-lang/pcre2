@@ -385,7 +385,7 @@ struct Regex
         val ms = self.find_all(s)?
 
         for i in 0..<ms.len()
-            val m = ms.at(i)
+            val m = ms[i]
 
             out.push(s[at..<m.start()])
             at = m.end()
