@@ -110,33 +110,33 @@ c const
 // the return is null and says nothing. `ccontext` is a compile context this binding never needs, so
 // every call passes null.
 
-extern "pcre2_compile_8" compile(pattern: *u8, length: usize, options: u32, errorcode: *i32, erroroffset: *usize, ccontext: *u8) -> *Code
+extern "pcre2_compile_8" compile(pattern: *const u8, length: usize, options: u32, errorcode: *i32, erroroffset: *usize, ccontext: *u8) -> *Code
 
 extern "pcre2_code_free_8" code_free(code: *Code)
 
 // How many capture groups the pattern has, not counting the whole match. `where` is written as a
 // `uint32_t` for `INFO_CAPTURECOUNT`; the request type decides the width, which is why the parameter
 // is a bare pointer.
-extern "pcre2_pattern_info_8" pattern_info(code: *Code, what: u32, where: *u32) -> i32
+extern "pcre2_pattern_info_8" pattern_info(code: *const Code, what: u32, where: *u32) -> i32
 
 // **The same C function, declared a second time for the one request that answers a pointer.**
 // `pcre2_pattern_info` writes through a `void *` whose real type the request decides, and sysl says
 // what a parameter is once — so `INFO_NAMETABLE`, which yields the address of the table rather than a
 // number, needs its own declaration. Both name the same symbol; only the sysl-side type differs.
-extern "pcre2_pattern_info_8" pattern_info_table(code: *Code, what: u32, where: **u8) -> i32
+extern "pcre2_pattern_info_8" pattern_info_table(code: *const Code, what: u32, where: **u8) -> i32
 
 // The number of the group a `(?<name>...)` declared, or `ERROR_NOSUBSTRING`.
-extern "pcre2_substring_number_from_name_8" substring_number_from_name(code: *Code, name: *u8) -> i32
+extern "pcre2_substring_number_from_name_8" substring_number_from_name(code: *const Code, name: *const u8) -> i32
 
 // ## Matching
 
-extern "pcre2_match_data_create_from_pattern_8" match_data_from_pattern(code: *Code, gcontext: *u8) -> *MatchData
+extern "pcre2_match_data_create_from_pattern_8" match_data_from_pattern(code: *const Code, gcontext: *u8) -> *MatchData
 
 extern "pcre2_match_data_free_8" match_data_free(md: *MatchData)
 
 // The count of pairs written on success, or a negative code. **Zero means the ovector was too small
 // for every group**, which cannot happen to match data made from the pattern.
-extern "pcre2_match_8" do_match(code: *Code, subject: *u8, length: usize, startoffset: usize, options: u32, md: *MatchData, mcontext: *MatchContext) -> i32
+extern "pcre2_match_8" do_match(code: *const Code, subject: *const u8, length: usize, startoffset: usize, options: u32, md: *MatchData, mcontext: *MatchContext) -> i32
 
 // The offsets themselves: `2 * count` of them, a start and an end for each group in turn. The
 // storage belongs to the match data and dies with it, which is why the layer above copies out.
@@ -163,7 +163,7 @@ extern "pcre2_set_depth_limit_8" set_depth_limit(mc: *MatchContext, limit: u32) 
 //
 // `outlength` is in-out: the caller's capacity going in, and on success the length written, or on
 // `ERROR_NOMEMORY` with `SUBSTITUTE_OVERFLOW_LENGTH` set, the length that would have been needed.
-extern "pcre2_substitute_8" substitute(code: *Code, subject: *u8, length: usize, startoffset: usize, options: u32, md: *MatchData, mcontext: *MatchContext, replacement: *u8, rlength: usize, outbuf: *u8, outlength: *usize) -> i32
+extern "pcre2_substitute_8" substitute(code: *const Code, subject: *const u8, length: usize, startoffset: usize, options: u32, md: *MatchData, mcontext: *MatchContext, replacement: *const u8, rlength: usize, outbuf: *u8, outlength: *usize) -> i32
 
 // ## Saying what went wrong
 //
